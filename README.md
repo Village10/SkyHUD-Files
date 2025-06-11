@@ -16,7 +16,7 @@ Then type:
 %appdata%
 ```
 
-Put the SkyHUD-<Version>.jar file here:
+Put the SkyHUD-Version.jar file here:
 ```
 ./.minecraft/mods/
 ```
