@@ -28,9 +28,9 @@ Put the SkyHUD-<Version>.jar file here:
 | `/skyhud enable` | Enables HUD |
 | `/skyhud disable` | Disables HUD |
 
-### Displays:
+## Displays:
 - None
-### To-Do (Diplays):
+## To-Do (Diplays):
 - Collections
 - Pets
 - Enchanting
