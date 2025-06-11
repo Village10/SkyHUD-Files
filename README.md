@@ -1,7 +1,7 @@
 
 # SkyHUD
 
-A variety of displays to enhance your skyblock experience. Uses [YACL](https://modrinth.com/mod/yacl)  (YetAnotherConfigLib) for config screen.
+A variety of displays to enhance your skyblock experience.
 ## Installation
 
 - [Download SkyHUD](https://modrinth.com/mods/) from modrinth.
@@ -39,6 +39,10 @@ Put the SkyHUD-Version.jar file here:
 - Storage
 - Skills
 - Enchantment Progress
-## Authors
+- Health / Mana
 
+## Acknowledgements
+- [YetAnotherConfigLib (YACL)](https://github.com/isXander/YetAnotherConfigLib)
+
+## Authors
 - [@Village10](https://www.github.com/Village10)
