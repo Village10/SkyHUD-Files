@@ -21,7 +21,7 @@ public class ConfigMenu {
 
         Option<Integer> configBackgroundOpacitySlider = Option.<Integer>createBuilder()
                 .name(Text.of("Config Background Opacity"))
-                .description(OptionDescription.of(Text.of("Adjust the opacity of the config screen black background.")))
+                .description(OptionDescription.of(Text.of("The opacity of the config screen black background.")))
                 .stateManager(configBackgroundOpacityState)
                 .controller(opt -> IntegerSliderControllerBuilder.create(opt)
                         .range(0, 100)

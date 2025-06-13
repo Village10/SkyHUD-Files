@@ -7,6 +7,8 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.village10.skyhud.config.Config;
 
 public class HudRenderer implements HudRenderCallback {
@@ -21,18 +23,29 @@ public class HudRenderer implements HudRenderCallback {
         int y = (int) client.player.getY();
         int z = (int) client.player.getZ();
 
-        net.village10.skyhud.hud.HudText helloText = new net.village10.skyhud.hud.HudText(
-                "Coords: " + x + ", " + y + ", " + z,
+        net.village10.skyhud.hud.HudText coordinates = new net.village10.skyhud.hud.HudText(
+                new Text[] {
+                        Text.literal("Coords: " + x + ", " + y + ", " + z)
+                },
                 10,
+                10
+        );
+
+        net.village10.skyhud.hud.HudText skills = new net.village10.skyhud.hud.HudText(
+                new Text[] {
+                        Text.literal("Combat 45:").styled(s -> s.withColor(Formatting.AQUA)),
+                        Text.literal("XP to lvl 46: 453k")
+                },
                 10,
-                0xFFFFFFFF,
-                (Math.min(Math.max((int) (Config.INSTANCE.hudBackgroundOpacity * 255 / 100), 0), 255) << 24),
-                Config.INSTANCE.hudPadding
+                40
         );
 
         if (!(current instanceof YACLScreen) && Config.INSTANCE.hud) {
             if (Config.INSTANCE.coordinates) {
-                helloText.draw(context, textRenderer, (float) Config.INSTANCE.hudTextSize / 9);
+                coordinates.draw(context, textRenderer);
+            }
+            if (Config.INSTANCE.skills) {
+                skills.draw(context, textRenderer);
             }
         }
     }

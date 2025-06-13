@@ -3,54 +3,57 @@ package net.village10.skyhud.hud;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.text.Text;
+import net.village10.skyhud.config.Config;
 
 public class HudText {
-    private final String text;
     private final int x;
     private final int y;
-    private final int textColor;
-    private final int backgroundColor;
-    private final int padding;
+    private final int backgroundColor = Math.min(Math.max((int) (Config.INSTANCE.hudBackgroundOpacity * 255 / 100), 0), 255) << 24;
+    private final int padding = Config.INSTANCE.hudPadding;
+    private final Text[] lines;
 
-    public HudText(String text, int x, int y, int textColor, int backgroundColor, int padding) {
-        this.text = text;
+    public HudText(Text[] lines, int x, int y) {
+        this.lines = lines;
         this.x = x;
         this.y = y;
-        this.textColor = textColor;
-        this.backgroundColor = backgroundColor;
-        this.padding = padding;
     }
 
-    public HudText(String text, int x, int y, int textColor, int backgroundColor) {
-        this(text, x, y, textColor, backgroundColor, 2);
-    }
+    public void draw(DrawContext context, TextRenderer textRenderer) {
+        float scale = (float) Config.INSTANCE.hudTextSize / 9;
+        int lineHeight = textRenderer.fontHeight;
+        int spacing = Config.INSTANCE.hudSpacing;
 
-    public void draw(DrawContext context, TextRenderer textRenderer, float scale) {
-        int textWidth = textRenderer.getWidth(text);
-        int textHeight = textRenderer.fontHeight;
+        int textHeight = (lineHeight + spacing) * lines.length - spacing;
 
-        int scaledPadding = (int)(padding);
-        int totalWidth = (int)((textWidth + scaledPadding * 2 + 4) * scale);
-        int totalHeight = (int)((textHeight + scaledPadding * 2 + 4) * scale);
+        int maxWidth = 0;
+        for (Text line : lines) {
+            maxWidth = Math.max(maxWidth, textRenderer.getWidth(line));
+        }
 
-        // Now x, y is text's top-left — offset background to center on text
-        int left = (int)(x - (totalWidth - textWidth * scale) / 2);
-        int top = (int)(y - (totalHeight - textHeight * scale) / 2);
+        int totalWidth = (int) ((maxWidth + padding * 2 + 4) * scale);
+        int totalHeight = (int) ((textHeight + padding * 2 + 4) * scale);
 
-        // Draw background rectangle (unscaled)
+        int left = (int) (x - (totalWidth - maxWidth * scale) / 2);
+        int top = (int) (y - (totalHeight - textHeight * scale) / 2);
+
         context.fill(left, top, left + totalWidth, top + totalHeight, backgroundColor);
 
-        // Apply transform for scaled text at (x, y)
         MatrixStack matrices = context.getMatrices();
         matrices.push();
-        matrices.translate(x, y, 0); // text top-left
+        matrices.translate(x, y, 0);
         matrices.scale(scale, scale, 1f);
 
-        // Draw text relative to scaled origin
-        context.drawText(textRenderer, text, 0, 0, textColor, true);
+        int yOffset = 0;
+        for (Text line : lines) {
+            int color = line.getStyle().getColor() != null
+                    ? line.getStyle().getColor().getRgb()
+                    : 0xFFFFFF;
+
+            context.drawText(textRenderer, line, 0, yOffset, color, true);
+            yOffset += lineHeight + spacing;
+        }
 
         matrices.pop();
     }
-
-
 }

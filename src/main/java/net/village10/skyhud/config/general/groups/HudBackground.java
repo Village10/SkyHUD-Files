@@ -27,7 +27,7 @@ public class HudBackground {
 
         Option<Integer> hudBackgroundOpacitySlider = Option.<Integer>createBuilder()
                 .name(Text.of("Opacity"))
-                .description(OptionDescription.of(Text.of("Adjusts the opacity of the HUD component backgrounds.")))
+                .description(OptionDescription.of(Text.of("The opacity of the HUD component backgrounds.")))
                 .stateManager(hudBackgroundOpacityState)
                 .controller(opt -> IntegerSliderControllerBuilder.create(opt)
                         .range(0, 100)
@@ -37,7 +37,7 @@ public class HudBackground {
 
         Option<Integer> hudPaddingSlider = Option.<Integer>createBuilder()
                 .name(Text.of("Padding"))
-                .description(OptionDescription.of(Text.of("Adjusts the padding of the HUD component backgrounds.")))
+                .description(OptionDescription.of(Text.of("The padding of the HUD component backgrounds.")))
                 .stateManager(hudPaddingState)
                 .controller(opt -> IntegerSliderControllerBuilder.create(opt)
                         .range(1, 8)

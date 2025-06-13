@@ -22,7 +22,7 @@ public class MiscConfig {
 
         Option<Boolean> coordinatesToggle = Option.<Boolean>createBuilder()
                 .name(Text.of("Coordinates"))
-                .description(OptionDescription.of(Text.of("Enable a HUD element with your coordinates.")))
+                .description(OptionDescription.of(Text.of("A HUD component with your coordinates.")))
                 .stateManager(coordinatesState)
                 .controller(TickBoxControllerBuilder::create)
                 .build();

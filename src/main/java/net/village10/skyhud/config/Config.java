@@ -13,10 +13,12 @@ public class Config {
 
     public boolean coordinates = true;
     public boolean hud = true;
+    public boolean skills = false;
     public int configBackgroundOpacity = 66;
     public int hudPadding = 4;
     public int hudBackgroundOpacity = 50;
     public int hudTextSize = 9;
+    public int hudSpacing = 2;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static File configFile;
