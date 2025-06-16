@@ -1,30 +1,24 @@
 package net.village10.skyhud.config;
 
-import io.github.notenoughupdates.moulconfig.core.Option;
+import io.github.notenoughupdates.moulconfig.managed.ManagedConfig;
+
+import java.io.File;
 
 public class Config {
-    public Option.BooleanOption enableFeature;
-    public Option.IntOption someNumber;
 
-    public Config() {
-        super("config");
+    // Make it static so there's only one ManagedConfig instance shared everywhere
+    private static final File configFile = new File("config/skyhud.json");
 
-        // Initialize options
-        enableFeature = OptionBuilder.createBoolean()
-                .name("Enable Feature")
-                .description("Toggle the feature on or off")
-                .defaultValue(true)
-                .build();
-        someNumber = OptionBuilder.createInt()
-                .name("Some Number")
-                .description("An integer option")
-                .defaultValue(5)
-                .min(0)
-                .max(10)
-                .build();
+    // Static ManagedConfig instance
+    private static final ManagedConfig<ConfigOptions> managedConfig = ManagedConfig.create(configFile, ConfigOptions.class);
 
-        // Add options to config
-        addOption(enableFeature);
-        addOption(someNumber);
+    // Public getter so other classes can access the managed config instance
+    public static ManagedConfig<ConfigOptions> getManagedConfig() {
+        return managedConfig;
+    }
+
+    // Optionally, convenience method to get the actual Config instance
+    public static ConfigOptions getConfig() {
+        return managedConfig.getInstance();
     }
 }

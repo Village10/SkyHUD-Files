@@ -12,7 +12,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
-import net.village10.skyhud.config.ConfigScreen;
 import net.village10.skyhud.config.ConfigOpener;
 import net.village10.skyhud.hud.HudRenderer;
 import org.slf4j.Logger;
@@ -32,7 +31,6 @@ public class SkyHUD implements ClientModInitializer {
 
 		File configDir = new File(FabricLoader.getInstance().getConfigDir().toFile(), "skyhud");
 		if (!configDir.exists()) configDir.mkdirs();
-		Config.init(configDir);
 
 		ConfigOpener.init();
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
@@ -43,14 +41,14 @@ public class SkyHUD implements ClientModInitializer {
 					})
 					.then(ClientCommandManager.literal("disable")
 							.executes(context -> {
-								Config.INSTANCE.hud = false;
+								Config.getConfig().general.hudCustomization.hud = false;
 								client.player.sendMessage(Text.of("SkyHUD Disabled"), false);
 								return 1;
 							})
 					)
 					.then(ClientCommandManager.literal("enable")
 							.executes(context -> {
-								Config.INSTANCE.hud = true;
+								Config.getConfig().general.hudCustomization.hud = true;
 								client.player.sendMessage(Text.of("SkyHUD Enabled"), false);
 								return 1;
 							})
@@ -67,7 +65,6 @@ public class SkyHUD implements ClientModInitializer {
 					ClientTickEvents.END_CLIENT_TICK.register(client -> {
 						if (openConfigNextTick) {
 							openConfigNextTick = false;
-							client.setScreen(ConfigScreen.create(client.currentScreen));
 						}
 					});
 

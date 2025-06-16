@@ -37,9 +37,12 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
+	// Kotlin
+	implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.10"
+
 	// MoulConfig
-	shadowModImpl "org.notenoughupdates.moulconfig:modern:1.21.5"
-	modImplementation "org.notenoughupdates.moulconfig:modern:1.21.5"
+	modImplementation "org.notenoughupdates.moulconfig:modern-1.21.5:3.10.0"
+	shadowModImpl "org.notenoughupdates.moulconfig:modern-1.12.5:3.10.0"
 }
 
 processResources {

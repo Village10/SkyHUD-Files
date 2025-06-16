@@ -1,6 +1,5 @@
 package net.village10.skyhud.hud;
 
-import dev.isxander.yacl3.gui.YACLScreen;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
@@ -40,11 +39,11 @@ public class HudRenderer implements HudRenderCallback {
                 40
         );
 
-        if (!(current instanceof YACLScreen) && Config.INSTANCE.hud) {
-            if (Config.INSTANCE.coordinates) {
+        if ((MinecraftClient.getInstance().currentScreen == null) && Config.getConfig().general.hudCustomization.hud) {
+            if (Config.getConfig().misc.coordinates) {
                 coordinates.draw(context, textRenderer);
             }
-            if (Config.INSTANCE.skills) {
+            if (Config.getConfig().misc.skills) {
                 skills.draw(context, textRenderer);
             }
         }

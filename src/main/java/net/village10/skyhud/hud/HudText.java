@@ -9,8 +9,8 @@ import net.village10.skyhud.config.Config;
 public class HudText {
     private final int x;
     private final int y;
-    private final int backgroundColor = Math.min(Math.max((int) (Config.INSTANCE.hudBackgroundOpacity * 255 / 100), 0), 255) << 24;
-    private final int padding = Config.INSTANCE.hudPadding;
+    private final int backgroundColor = Math.min(Math.max((int) (Config.getConfig().general.hudCustomization.hudBackgroundOpacity * 255 / 100), 0), 255) << 24;
+    private final int padding = Config.getConfig().general.hudCustomization.hudPadding;
     private final Text[] lines;
 
     public HudText(Text[] lines, int x, int y) {
@@ -20,9 +20,9 @@ public class HudText {
     }
 
     public void draw(DrawContext context, TextRenderer textRenderer) {
-        float scale = (float) Config.INSTANCE.hudTextSize / 9;
+        float scale = (float) Config.getConfig().general.hudCustomization.hudScale / 9;
         int lineHeight = textRenderer.fontHeight;
-        int spacing = Config.INSTANCE.hudSpacing;
+        int spacing = Config.getConfig().general.hudCustomization.hudSpacing;
 
         int textHeight = (lineHeight + spacing) * lines.length - spacing;
 
