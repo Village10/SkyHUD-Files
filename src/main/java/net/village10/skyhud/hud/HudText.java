@@ -20,7 +20,7 @@ public class HudText {
     }
 
     public void draw(DrawContext context, TextRenderer textRenderer) {
-        float scale = (float) Config.getConfig().general.hudCustomization.hudScale / 9;
+        float scale = (float) Config.getConfig().general.hudCustomization.hudScale;
         int lineHeight = textRenderer.fontHeight;
         int spacing = Config.getConfig().general.hudCustomization.hudSpacing;
 
