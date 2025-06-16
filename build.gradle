@@ -1,6 +1,7 @@
 plugins {
 	id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
+	id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
 version = project.mod_version
@@ -17,8 +18,13 @@ repositories {
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
 	maven {
-		name 'Xander Maven'
-		url 'https://maven.isxander.dev/releases'
+		url "https://maven.notenoughupdates.org/releases/"
+	}
+}
+
+configurations {
+	shadowModImpl {
+		extendsFrom modImplementation
 	}
 }
 
@@ -31,8 +37,9 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	// YACL
-	modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+	// MoulConfig
+	shadowModImpl "org.notenoughupdates.moulconfig:modern:1.21.5"
+	modImplementation "org.notenoughupdates.moulconfig:modern:1.21.5"
 }
 
 processResources {
@@ -81,4 +88,17 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+
+tasks.shadowJar {
+	configurations = [project.configurations.shadowModImpl]
+	relocate 'io.github.notenoughupdates.moulconfig', 'net.village10.skyhud.deps.moulconfig'
+}
+
+tasks.remapJar {
+	input = tasks.shadowJar.archiveFile
+}
+
+tasks.build {
+	dependsOn shadowJar
 }

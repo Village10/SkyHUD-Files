@@ -11,32 +11,7 @@ import net.village10.skyhud.config.misc.MiscConfig;
 import java.util.List;
 
 public class ConfigScreen {
-    // Stores YetAnotherConfig instance here
-    private static final YetAnotherConfigLib CONFIG = buildConfig();
-
-    private static YetAnotherConfigLib buildConfig() {
-        List<ConfigCategory> categories = List.of(
-                GeneralConfig.category(),
-                MiningConfig.category(),
-                FarmingConfig.category(),
-                DungeonsConfig.category(),
-                MiscConfig.category()
-        );
-
-        return YetAnotherConfigLib.createBuilder()
-                .title(Text.of("SkyHUD Config"))
-                .categories(categories)
-                .save(Config.INSTANCE::save)
-                .build();
-    }
-
-    // Generates the screen with the stored config
-    public static Screen create(Screen parent) {
-        return CONFIG.generateScreen(parent);
-    }
-
-    // Returns Config
-    public static YetAnotherConfigLib getConfig() {
-        return CONFIG;
+    public ConfigScreen(Screen parent, MyModConfig config) {
+        super(parent, config, Text.literal("My Mod Config"));
     }
 }
