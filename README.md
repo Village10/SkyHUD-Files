@@ -1,7 +1,7 @@
 
 # SkyHUD
 
-A variety of displays to enhance your skyblock experience.
+A collection of HUD elements and features for Hypixel Skyblock players.
 ## Installation
 
 - [Download SkyHUD](https://modrinth.com/mods/) from modrinth.
@@ -28,9 +28,9 @@ Put the SkyHUD-Version.jar file here:
 | `/skyhud enable` | Enables HUD |
 | `/skyhud disable` | Disables HUD |
 
-## Displays:
-- None
-## To-Do (Diplays):
+## HUD Displays:
+- Coordinates
+## Coming Soon:
 - Collections
 - Pets
 - Enchanting
@@ -42,7 +42,7 @@ Put the SkyHUD-Version.jar file here:
 - Health / Mana
 
 ## Acknowledgements
-- [YetAnotherConfigLib (YACL)](https://github.com/isXander/YetAnotherConfigLib)
+- [MoulConfig](https://github.com/NotEnoughUpdates/MoulConfig)
 
 ## Authors
 - [@Village10](https://www.github.com/Village10)

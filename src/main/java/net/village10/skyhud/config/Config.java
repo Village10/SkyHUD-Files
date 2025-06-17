@@ -1,23 +1,42 @@
 package net.village10.skyhud.config;
 
+import io.github.notenoughupdates.moulconfig.gui.GuiElementWrapper;
 import io.github.notenoughupdates.moulconfig.managed.ManagedConfig;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 
 import java.io.File;
 
 public class Config {
 
-    // Make it static so there's only one ManagedConfig instance shared everywhere
     private static final File configFile = new File("config/skyhud.json");
 
-    // Static ManagedConfig instance
     private static final ManagedConfig<ConfigOptions> managedConfig = ManagedConfig.create(configFile, ConfigOptions.class);
 
-    // Public getter so other classes can access the managed config instance
+    private static boolean wasInConfigScreen = false;
+
+    public static void init() {
+        managedConfig.reloadFromFile();
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.world == null) return;
+
+            boolean isInConfigScreen = client.currentScreen instanceof GuiElementWrapper;
+
+            if (wasInConfigScreen && !isInConfigScreen) {
+                Config.save();
+            }
+
+            wasInConfigScreen = isInConfigScreen;
+        });
+    }
+
+    public static void save() {
+        managedConfig.saveToFile();
+    }
+
     public static ManagedConfig<ConfigOptions> getManagedConfig() {
         return managedConfig;
     }
 
-    // Optionally, convenience method to get the actual Config instance
     public static ConfigOptions getConfig() {
         return managedConfig.getInstance();
     }
