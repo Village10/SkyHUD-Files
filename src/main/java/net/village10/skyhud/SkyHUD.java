@@ -1,26 +1,25 @@
 package net.village10.skyhud;
 
-import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
 
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.hud.PlayerListHud;
+import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
 import net.village10.skyhud.config.ConfigOpener;
 import net.village10.skyhud.hud.HudRenderer;
+import net.village10.skyhud.mixin.PlayerListMixin;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.io.File;
-import java.io.IOException;
 
-import static net.village10.skyhud.config.ConfigOpener.openConfigNextTick;
+import java.util.List;
+
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 
 public class SkyHUD implements ClientModInitializer {
 	public static final String MOD_ID = "skyhud";
@@ -52,6 +51,15 @@ public class SkyHUD implements ClientModInitializer {
 								client.player.sendMessage(Text.of("SkyHUD Enabled"), false);
 								return 1;
 							})
+					)
+					.then(ClientCommandManager.literal("search")
+							.then(argument("query", StringArgumentType.greedyString())
+									.executes(context -> {
+										ConfigOpener.openConfigNextTick = true;
+										ConfigOpener.search = StringArgumentType.getString(context, "query");
+										return 1;
+									})
+							)
 					)
 			);
 		});

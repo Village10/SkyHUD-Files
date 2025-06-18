@@ -1,4 +1,4 @@
-package net.village10.skyhud.hud;
+package net.village10.skyhud.util;
 
 import com.google.gson.annotations.Expose;
 import net.minecraft.client.MinecraftClient;
@@ -7,6 +7,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
+import net.village10.skyhud.hud.HudEditor;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;

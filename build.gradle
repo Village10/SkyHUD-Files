@@ -93,6 +93,7 @@ publishing {
 	}
 }
 
+
 tasks.shadowJar {
 	configurations = [project.configurations.shadowModImpl]
 	relocate 'io.github.notenoughupdates.moulconfig', 'net.village10.skyhud.deps.moulconfig'

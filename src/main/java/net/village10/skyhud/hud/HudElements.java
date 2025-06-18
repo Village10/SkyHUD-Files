@@ -2,6 +2,7 @@ package net.village10.skyhud.hud;
 
 import com.google.gson.annotations.Expose;
 import net.minecraft.text.Text;
+import net.village10.skyhud.util.HudText;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +12,7 @@ public class HudElements {
     private final Text[] loading = new Text[]{Text.literal("Loading...")};
 
     @Expose
-    public net.village10.skyhud.hud.HudText coordinates = new net.village10.skyhud.hud.HudText(
+    public HudText coordinates = new HudText(
             loading,
             10,
             10,
@@ -19,7 +20,7 @@ public class HudElements {
     );
 
     @Expose
-    public net.village10.skyhud.hud.HudText skills = new net.village10.skyhud.hud.HudText(
+    public HudText skills = new HudText(
             loading,
             10,
             40,

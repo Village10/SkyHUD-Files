@@ -9,6 +9,8 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.village10.skyhud.config.Config;
+import net.village10.skyhud.util.HudText;
+import net.village10.skyhud.util.TabData;
 
 public class HudRenderer implements HudRenderCallback {
 
@@ -30,10 +32,11 @@ public class HudRenderer implements HudRenderCallback {
                     val -> Config.getConfig().misc.coordinates = val
                     );
         }
+
         Config.getConfig().hudElements.skills.setLines(
                 new Text[] {
-                        Text.literal("Combat 45:").styled(s -> s.withColor(Formatting.AQUA)),
-                        Text.literal("XP to lvl 46: 453k")
+                        Text.literal("Area:").styled(s -> s.withColor(Formatting.AQUA)),
+                        Text.literal(TabData.getArea())
                 },
                 () -> Config.getConfig().misc.skills,
                 val -> Config.getConfig().misc.skills = val

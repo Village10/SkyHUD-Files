@@ -5,6 +5,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
+import net.village10.skyhud.util.HudText;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
