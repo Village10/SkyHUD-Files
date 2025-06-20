@@ -3,7 +3,8 @@
 	"package": "net.village10.skyhud.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"PlayerListMixin"
+		"PlayerListAccessor",
+		"ScoreboardHider"
 	],
 	"injectors": {
 		"defaultRequire": 1

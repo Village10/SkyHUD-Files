@@ -23,14 +23,23 @@ public class HudElements {
     public HudText skills = new HudText(
             loading,
             10,
-            40,
+            10,
+            1
+    );
+
+    @Expose
+    public HudText customScoreboard = new HudText(
+            loading,
+            10,
+            10,
             1
     );
 
     public List<HudText> getHudElements() {
         return new ArrayList<>(List.of(
                 this.skills,
-                this.coordinates
+                this.coordinates,
+                this.customScoreboard
         ));
     };
 }

@@ -5,8 +5,8 @@ import io.github.notenoughupdates.moulconfig.Social;
 import io.github.notenoughupdates.moulconfig.annotations.*;
 import io.github.notenoughupdates.moulconfig.common.MyResourceLocation;
 import io.github.notenoughupdates.moulconfig.processor.ProcessedCategory;
-import net.village10.skyhud.config.categories.General;
-import net.village10.skyhud.config.categories.Misc;
+import net.village10.skyhud.config.categories.general.General;
+import net.village10.skyhud.config.categories.misc.Misc;
 import net.village10.skyhud.hud.HudElements;
 
 import java.util.List;
@@ -20,7 +20,7 @@ public class ConfigOptions extends io.github.notenoughupdates.moulconfig.Config 
 
     @Override
     public String getTitle() {
-        return "SkyHUD";
+        return "§b§lSkyHUD§f§r by Village10";
     }
 
     @Override

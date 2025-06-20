@@ -7,17 +7,16 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.hud.PlayerListHud;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
 import net.village10.skyhud.config.ConfigOpener;
 import net.village10.skyhud.hud.HudRenderer;
-import net.village10.skyhud.mixin.PlayerListMixin;
+import net.village10.skyhud.util.ScoreboardData;
+import net.village10.skyhud.util.TickHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.List;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 
@@ -30,11 +29,12 @@ public class SkyHUD implements ClientModInitializer {
 		MinecraftClient client = MinecraftClient.getInstance();
 
         Config.init();
-		ConfigOpener.init();
+		TickHandler.init();
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
 			dispatcher.register(ClientCommandManager.literal("skyhud")
 					.executes(context -> {
+						ScoreboardData.getScoreboardData();
 						ConfigOpener.openConfigNextTick = true;
 						return 1;
 					})

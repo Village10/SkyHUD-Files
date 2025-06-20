@@ -13,18 +13,15 @@ public class ConfigOpener {
     public static boolean openConfigNextTick = false;
     public static String search;
 
-    public static void init() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-
-            if (openConfigNextTick) {
-                openConfigNextTick = false;
-                var editor = Config.getManagedConfig().getEditor();
-                if (search != null){
-                    editor.search(search);
-                    search = null;
-                }
-                MinecraftClient.getInstance().setScreen(new GuiElementWrapper(editor));
+    public static void tick() {
+        if (openConfigNextTick) {
+            openConfigNextTick = false;
+            var editor = Config.getManagedConfig().getEditor();
+            if (search != null){
+                editor.search(search);
+                search = null;
             }
-        });
+            MinecraftClient.getInstance().setScreen(new GuiElementWrapper(editor));
+        }
     }
 }

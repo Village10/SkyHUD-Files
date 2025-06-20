@@ -4,6 +4,7 @@ import com.google.gson.annotations.Expose;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
@@ -29,10 +30,12 @@ public class HudText {
     private int handleTop = y + this.height - HANDLE_SIZE / 2 - thickness;
     private transient Supplier<Boolean> getEnabled;
     private transient Consumer<Boolean> setEnabled;
+    private Boolean centerFirstLine;
     public Boolean selected = false;
     public Integer originalWidth;
     public Integer originalHeight;
     public Float originalScale;
+    public Boolean anchorRight;
 
     public HudText() {}
 
@@ -50,10 +53,12 @@ public class HudText {
         this.originalHeight = this.height;
     }
 
-    public void setLines(Text[] lines, Supplier<Boolean> getter, Consumer<Boolean> setter) {
+    public void setLines(Text[] lines, Supplier<Boolean> getter, Consumer<Boolean> setter, Boolean centerFirstLine, Boolean anchorRight) {
         this.getEnabled = getter;
         this.setEnabled = setter;
         this.lines = lines;
+        this.centerFirstLine = centerFirstLine;
+        this.anchorRight = anchorRight;
         padding = Config.getConfig().general.hudCustomization.hudPadding;
         backgroundColor = Math.min(Math.max((int) (Config.getConfig().general.hudCustomization.hudBackgroundOpacity * 255 / 100), 0), 255) << 24;
     }
@@ -69,25 +74,35 @@ public class HudText {
     public void draw(DrawContext context, TextRenderer textRenderer) {
         computeSize(textRenderer);
 
+
+        int screenWidth = MinecraftClient.getInstance().getWindow().getScaledWidth();
+        int screenHeight = MinecraftClient.getInstance().getWindow().getScaledHeight();
+        if (this.anchorRight) {
+            this.x = Math.max(screenWidth - this.width, 0);
+        } else {
+            this.x = Math.max(Math.min(x, screenWidth - this.width), 0);
+        }
+        this.y = Math.max(Math.min(y, screenHeight - this.height), 0);
+
+
         int lineHeight = textRenderer.fontHeight;
         int spacing = Config.getConfig().general.hudCustomization.hudSpacing;
 
-        // Draw background box (match scaled size)
+        // Draw background box
         context.fill(x, y, x + this.width, y + this.height, backgroundColor);
 
-        // Handle area (not scaled, so use unscaled coordinates)
+        // Handle area
         handleLeft = x + this.width - HANDLE_SIZE / 2 - thickness;
         handleTop = y + this.height - HANDLE_SIZE / 2 - thickness;
 
         int handleColor;
-        int borderColor;
         if (this.selected) {
-            borderColor = 0xFF9AC9E3;
-            handleColor = 0xFFC1DFF6;
+            handleColor = Config.getConfig().general.colorPalette.secondary.getEffectiveColourRGB();
         } else {
-            borderColor = 0xFFAAAAAA;
-            handleColor = 0xFFFFFFFF;
+            handleColor = Config.getConfig().general.colorPalette.primary.getEffectiveColourRGB();
         }
+        int borderColor = handleColor & 0xFF000000 | ((handleColor >> 16 & 0xFF) * 2 / 3 << 16) | ((handleColor >> 8 & 0xFF) * 2 / 3 << 8) | (handleColor & 0xFF) * 2 / 3;
+
 
         // Draw outline when in editor
         if (MinecraftClient.getInstance().currentScreen instanceof HudEditor) {
@@ -105,12 +120,25 @@ public class HudText {
         matrices.scale(this.scale, this.scale, 1f);
 
         int yOffset = padding;
-        for (Text line : lines) {
+        for (int i = 0; i < lines.length; i++) {
+            Text line = lines[i];
             int color = line.getStyle().getColor() != null
                     ? line.getStyle().getColor().getRgb()
                     : 0xFFFFFF;
 
-            context.drawText(textRenderer, line, padding, yOffset, color, true);
+            int xOffset = padding;
+
+            // Center the first line if centerFirstLine is true
+            if (i == 0 && this.centerFirstLine) {
+                int maxWidth = 0;
+                for (Text l : lines) {
+                    maxWidth = Math.max(maxWidth, textRenderer.getWidth(l));
+                }
+                int lineWidth = textRenderer.getWidth(line);
+                xOffset = padding + (maxWidth - lineWidth) / 2;
+            }
+
+            context.drawText(textRenderer, line, xOffset, yOffset, color, true);
             yOffset += lineHeight + spacing;
         }
 

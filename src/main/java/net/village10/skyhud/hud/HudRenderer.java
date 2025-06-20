@@ -9,8 +9,12 @@ import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.village10.skyhud.config.Config;
+import net.village10.skyhud.config.categories.misc.CustomScoreboard;
 import net.village10.skyhud.util.HudText;
 import net.village10.skyhud.util.TabData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class HudRenderer implements HudRenderCallback {
 
@@ -29,17 +33,39 @@ public class HudRenderer implements HudRenderCallback {
                             (int) player.getZ()
                     )},
                     () -> Config.getConfig().misc.coordinates,
-                    val -> Config.getConfig().misc.coordinates = val
+                    val -> Config.getConfig().misc.coordinates = val,
+                    false,
+                    false
                     );
         }
 
         Config.getConfig().hudElements.skills.setLines(
                 new Text[] {
                         Text.literal("Area:").styled(s -> s.withColor(Formatting.AQUA)),
-                        Text.literal(TabData.getArea())
+                        TabData.getSpecific("Area"),
+                        TabData.getSpecific("Bank"),
+                        TabData.getSpecific("Soulflow")
                 },
                 () -> Config.getConfig().misc.skills,
-                val -> Config.getConfig().misc.skills = val
+                val -> Config.getConfig().misc.skills = val,
+                false,
+                false
+        );
+
+        List<Text> textList = new ArrayList<>();
+        if (Config.getConfig().misc.customScoreboard.title) {
+            textList.add(Text.of("§e§lSKYBLOCK"));
+        }
+        for (CustomScoreboard.ScoreboardItem item : Config.getConfig().misc.customScoreboard.order) {
+            textList.add(item.value.get());
+        }
+
+        Config.getConfig().hudElements.customScoreboard.setLines(
+                textList.toArray(new Text[0]),
+                () -> Config.getConfig().misc.customScoreboard.enabled,
+                val -> Config.getConfig().misc.customScoreboard.enabled = val,
+                true,
+                Config.getConfig().misc.customScoreboard.anchorRight
         );
 
         if (MinecraftClient.getInstance().currentScreen instanceof HudEditor) {
