@@ -6,7 +6,10 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Style;
 import net.minecraft.text.Text;
+import net.minecraft.text.TextColor;
 import net.minecraft.util.Formatting;
 import net.village10.skyhud.config.Config;
 import net.village10.skyhud.config.categories.misc.CustomScoreboard;
@@ -27,10 +30,10 @@ public class HudRenderer implements HudRenderCallback {
 
         if (player != null) {
             Config.getConfig().hudElements.coordinates.setLines(
-                    new Text[]{Text.literal("Coords: " +
-                            (int) player.getX() + ", " +
-                            (int) player.getY() + ", " +
-                            (int) player.getZ()
+                    new Text[]{Text.literal("Coords: ")
+                            .setStyle(Style.EMPTY.withColor(Config.getConfig().general.colorPalette.secondary.getEffectiveColourRGB()))
+                            .append(Text.literal((int) player.getX() + ", " + (int) player.getY() + ", " + (int) player.getZ())
+                            .setStyle(Style.EMPTY.withColor(Config.getConfig().general.colorPalette.primary.getEffectiveColourRGB()))
                     )},
                     () -> Config.getConfig().misc.coordinates,
                     val -> Config.getConfig().misc.coordinates = val,
