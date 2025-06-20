@@ -57,7 +57,7 @@ public class HudRenderer implements HudRenderCallback {
 
         List<Text> textList = new ArrayList<>();
         if (Config.getConfig().misc.customScoreboard.title) {
-            textList.add(Text.of("§e§lSKYBLOCK"));
+            textList.add(Text.literal("§lSKYBLOCK").withColor(Config.getConfig().general.colorPalette.accent.getEffectiveColourRGB()));
         }
         for (CustomScoreboard.ScoreboardItem item : Config.getConfig().misc.customScoreboard.order) {
             textList.add(item.value.get());
@@ -67,7 +67,7 @@ public class HudRenderer implements HudRenderCallback {
                 textList.toArray(new Text[0]),
                 () -> Config.getConfig().misc.customScoreboard.enabled,
                 val -> Config.getConfig().misc.customScoreboard.enabled = val,
-                true,
+                Config.getConfig().misc.customScoreboard.anchorRight,
                 Config.getConfig().misc.customScoreboard.anchorRight
         );
 

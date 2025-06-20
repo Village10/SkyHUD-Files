@@ -9,7 +9,7 @@ import io.github.notenoughupdates.moulconfig.ChromaColour;
 public class ColorPalette {
 
     @ConfigEditorInfoText
-    @ConfigOption(name = "Important!", desc = "Color pickers are currently broken visually, however they do change the palette colors.")
+    @ConfigOption(name = "Important!", desc = "Color pickers are currently broken visually, however they do change the palette colors correctly.")
     public String notWorking = "";
 
     @Expose
@@ -20,12 +20,12 @@ public class ColorPalette {
     @Expose
     @ConfigOption(name = "Secondary", desc = "")
     @ConfigEditorColour
-    public ChromaColour secondary = ChromaColour.fromStaticRGB(100,100,255,255);
+    public ChromaColour secondary = ChromaColour.fromStaticRGB(0,255,255,255);
 
     @Expose
     @ConfigOption(name = "Accent", desc = "")
     @ConfigEditorColour
-    public ChromaColour accent = ChromaColour.fromStaticRGB(150,100,255,255);
+    public ChromaColour accent = ChromaColour.fromStaticRGB(255,0,255,255);
 
     @Expose
     @ConfigOption(name = "Background", desc = "")
