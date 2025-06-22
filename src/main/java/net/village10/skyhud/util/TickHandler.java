@@ -12,10 +12,10 @@ public class TickHandler {
         ticks = 0;
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ConfigOpener.tick();
+            ScoreboardData.getScoreboardData();
             ticks += 1;
             if (ticks >= Config.getConfig().misc.advanced.tabDataUpdateTicks) {
                 TabData.getTabData();
-                ScoreboardData.getScoreboardData();
                 ticks = 0;
             }
         });

@@ -7,16 +7,14 @@ import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorSlider;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigOption;
 import net.minecraft.client.MinecraftClient;
 import net.village10.skyhud.config.Config;
+import net.village10.skyhud.config.ConfigOpener;
 import net.village10.skyhud.hud.HudEditor;
 
 public class HudCustomization {
     @ConfigOption(name = "Open HUD Editor", desc = "Click to open the HUD editor screen")
     @ConfigEditorButton(buttonText = "Open")
     public transient Runnable openHudEditor = () -> {
-        MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc != null) {
-            mc.setScreen(new HudEditor(Config.getConfig().hudElements.getHudElements()));
-        }
+        ConfigOpener.openHudEditor = true;
     };
 
     @Expose

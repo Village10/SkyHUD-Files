@@ -13,11 +13,6 @@ public class Misc {
     public boolean coordinates = true;
 
     @Expose
-    @ConfigOption(name = "Skills", desc = "A Hud element showing your skill currently progressing.")
-    @ConfigEditorBoolean
-    public boolean skills = true;
-
-    @Expose
     @Accordion
     @ConfigOption(name = "Custom Scoreboard", desc = "")
     public CustomScoreboard customScoreboard = new CustomScoreboard();

@@ -1,15 +1,17 @@
-package net.village10.skyhud.util;
+package net.village10.skyhud.util.hud;
 
 import com.google.gson.annotations.Expose;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
 import net.village10.skyhud.hud.HudEditor;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -23,7 +25,7 @@ public class HudText {
     public int width = -1, height = -1;
     private int backgroundColor;
     private int padding;
-    private Text[] lines;
+    public Text[] lines;
     private final int thickness = 1;
     private static final int HANDLE_SIZE = 4;
     private int handleLeft = x + this.width - HANDLE_SIZE / 2 - thickness;
@@ -35,7 +37,7 @@ public class HudText {
     public Integer originalWidth;
     public Integer originalHeight;
     public Float originalScale;
-    public Boolean anchorRight;
+    public Boolean anchorRight = false;
 
     public HudText() {}
 
@@ -56,9 +58,20 @@ public class HudText {
     public void setLines(Text[] lines, Supplier<Boolean> getter, Consumer<Boolean> setter, Boolean centerFirstLine, Boolean anchorRight) {
         this.getEnabled = getter;
         this.setEnabled = setter;
-        this.lines = lines;
+        this.lines = Arrays.stream(lines).filter(Objects::nonNull).toList().toArray(new Text[0]);
         this.centerFirstLine = centerFirstLine;
         this.anchorRight = anchorRight;
+
+        int screenWidth = MinecraftClient.getInstance().getWindow().getScaledWidth();
+        int screenHeight = MinecraftClient.getInstance().getWindow().getScaledHeight();
+
+        if (this.anchorRight) {
+            this.x = Math.max(screenWidth - this.width, 0);
+        } else {
+            this.x = Math.max(Math.min(x, screenWidth - this.width), 0);
+        }
+        this.y = Math.max(Math.min(y, screenHeight - this.height), 0);
+
         padding = Config.getConfig().general.hudCustomization.hudPadding;
         backgroundColor = Math.min(Math.max((int) (Config.getConfig().general.hudCustomization.hudBackgroundOpacity * 255 / 100), 0), 255) << 24;
     }
@@ -74,26 +87,11 @@ public class HudText {
     public void draw(DrawContext context, TextRenderer textRenderer) {
         computeSize(textRenderer);
 
-
-        int screenWidth = MinecraftClient.getInstance().getWindow().getScaledWidth();
-        int screenHeight = MinecraftClient.getInstance().getWindow().getScaledHeight();
-        if (this.anchorRight) {
-            this.x = Math.max(screenWidth - this.width, 0);
-        } else {
-            this.x = Math.max(Math.min(x, screenWidth - this.width), 0);
-        }
-        this.y = Math.max(Math.min(y, screenHeight - this.height), 0);
-
-
         int lineHeight = textRenderer.fontHeight;
         int spacing = Config.getConfig().general.hudCustomization.hudSpacing;
 
         // Draw background box
         context.fill(x, y, x + this.width, y + this.height, backgroundColor);
-
-        // Handle area
-        handleLeft = x + this.width - HANDLE_SIZE / 2 - thickness;
-        handleTop = y + this.height - HANDLE_SIZE / 2 - thickness;
 
         int handleColor;
         if (this.selected) {
@@ -110,7 +108,13 @@ public class HudText {
             context.fill(x, y + this.height - thickness, x + this.width, y + this.height, borderColor); // Bottom
             context.fill(x, y, x + thickness, y + this.height, borderColor); // Left
             context.fill(x + this.width - thickness, y, x + this.width, y + this.height, borderColor); // Right
-            context.fill(handleLeft, handleTop, handleLeft + HANDLE_SIZE, handleTop + HANDLE_SIZE, handleColor); // Handle
+            if (this.anchorRight) {
+                handleLeft = x - HANDLE_SIZE / 2;
+            } else {
+                handleLeft = x + this.width - HANDLE_SIZE / 2;
+            }
+            handleTop = y + this.height - HANDLE_SIZE / 2 - thickness;
+            context.fill(handleLeft, handleTop, handleLeft + HANDLE_SIZE, handleTop + HANDLE_SIZE, handleColor);
         }
 
         // Draw text and scale
@@ -161,7 +165,7 @@ public class HudText {
         int lineHeight = textRenderer.fontHeight;
         int spacing = Config.getConfig().general.hudCustomization.hudSpacing;
 
-        int textHeight = (lineHeight + spacing) * lines.length - spacing;
+        int textHeight = (lineHeight + spacing) * this.lines.length - spacing;
 
         int maxWidth = 0;
         for (Text line : lines) {
@@ -174,13 +178,19 @@ public class HudText {
 
     public void computeScale(double x, double y) {
         computeSize(MinecraftClient.getInstance().textRenderer);
-        float scaleX = (float)((this.originalWidth + x - this.x) / this.originalWidth);
-        float scaleY = (float)((this.originalHeight + y - this.y) / this.originalHeight);
+        float scaleX;
+        System.out.println(x + " : " + y);
+        if (this.anchorRight) {
+            scaleX = (float) ((this.originalWidth - x) / this.originalWidth);
 
-        scaleX = Math.max(scaleX, 0.3f);
-        scaleY = Math.max(scaleY, 0.3f);
+        } else {
+            scaleX = (float) ((x) / this.originalWidth);
+        }
+        float scaleY = (float) ((y) / this.originalHeight);
 
-        this.scale = this.originalScale * Math.min(scaleX, scaleY);
+
+
+        this.scale = Math.max(this.originalScale * Math.min(scaleX, scaleY), 0.3f);
     }
 }
 

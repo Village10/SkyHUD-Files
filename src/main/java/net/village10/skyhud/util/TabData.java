@@ -13,6 +13,7 @@ import java.util.Objects;
 public class TabData {
 
     public static List<Text> tabData = new ArrayList<Text>();
+    public static String area = "";
 
     public static void getTabData() {
         ClientPlayNetworkHandler networkHandler = MinecraftClient.getInstance().getNetworkHandler();
@@ -27,16 +28,20 @@ public class TabData {
                     .filter(Objects::nonNull)
                     .map(text -> text.getString().isBlank() ? null : text)
                     .filter(Objects::nonNull)
-                    .filter(text -> text.getString().contains(":"))
                     .toList();
+            area = getSpecific("Area").getString().replace("Area: ", "");
         }
     }
 
     public static Text getSpecific(String data) {
+        return getSpecificWithException(data, "Enable " + data + " in /tablist");
+    }
+
+    public static Text getSpecificWithException(String data, String exception) {
         return tabData
                 .stream()
-                .filter(text -> text.getString().startsWith(data) || text.getString().startsWith(" " + data))
+                .filter(text -> text.getString().contains(data))
                 .findFirst()
-                .orElse(Text.literal("Enable " + data + " in /tablist"));
+                .orElse( exception != null ? Text.literal(exception).withColor(0xfffb00) : null);
     }
 }

@@ -5,21 +5,23 @@ import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorBoolean;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorButton;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigEditorDraggableList;
 import io.github.notenoughupdates.moulconfig.annotations.ConfigOption;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
-import net.village10.skyhud.hud.HudEditor;
+import net.village10.skyhud.util.OverlayItem;
 import net.village10.skyhud.util.ScoreboardData;
 import net.village10.skyhud.util.TabData;
+import net.village10.skyhud.util.hud.HudOverlay;
+import net.village10.skyhud.util.hud.HudText;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
-public class CustomScoreboard {
-    public enum ScoreboardItem {
+public class CustomScoreboard extends HudOverlay {
+
+    public enum OverlayItem implements net.village10.skyhud.util.OverlayItem {
         BLANK("Blank", Text::empty),
         AREA("Area", () -> TabData.getSpecific("Area")),
         LOCATION("Location", () -> ScoreboardData.getSpecific("⏣")),
@@ -41,11 +43,19 @@ public class CustomScoreboard {
         public final String displayName;
         public final Supplier<Text> value;
 
-        ScoreboardItem(String displayName, Supplier<Text> value) {
+        OverlayItem(String displayName, Supplier<Text> value) {
             this.displayName = displayName;
             this.value = value;
         }
+
+        @Override
+        public Supplier<Text> getValue() {
+            return value;
+        }
     }
+
+    public final String titleName = "SKYBLOCK";
+    public Supplier<HudText> getElement = () -> Config.getConfig().hudElements.customScoreboard;
 
     @Expose
     @ConfigOption(name = "Custom Scoreboard", desc = "A Hud element built to replace the in game scoreboard.")
@@ -63,7 +73,7 @@ public class CustomScoreboard {
     public boolean anchorRight = true;
 
     @Expose
-    @ConfigOption(name = "Title", desc = "Shows \"SKYBLOCK\" on custom scoreboard.")
+    @ConfigOption(name = "Title", desc = "Shows \"" + titleName + "\" on custom scoreboard.")
     @ConfigEditorBoolean
     public boolean title = true;
 
@@ -74,22 +84,22 @@ public class CustomScoreboard {
     @Expose
     @ConfigEditorDraggableList
     @ConfigOption(name="Order", desc = "Items on the custom scoreboard.")
-    public List<ScoreboardItem> order = new ArrayList<>(Arrays.asList(
-            ScoreboardItem.DATE,
-            ScoreboardItem.BLANK,
-            ScoreboardItem.SKYBLOCK_LEVEL,
-            ScoreboardItem.SKYBLOCK_DATE,
-            ScoreboardItem.TIME,
-            ScoreboardItem.BLANK,
-            ScoreboardItem.AREA,
-            ScoreboardItem.LOCATION,
-            ScoreboardItem.BLANK,
-            ScoreboardItem.PURSE,
-            ScoreboardItem.BANK,
-            ScoreboardItem.SOULFLOW
+    public List<OverlayItem> order = new ArrayList<>(Arrays.asList(
+            OverlayItem.DATE,
+            OverlayItem.BLANK,
+            OverlayItem.SKYBLOCK_LEVEL,
+            OverlayItem.SKYBLOCK_DATE,
+            OverlayItem.TIME,
+            OverlayItem.BLANK,
+            OverlayItem.AREA,
+            OverlayItem.LOCATION,
+            OverlayItem.BLANK,
+            OverlayItem.PURSE,
+            OverlayItem.BANK,
+            OverlayItem.SOULFLOW
     ));
 
     private void addBlank() {
-        order.add(ScoreboardItem.BLANK);
+        order.add(OverlayItem.BLANK);
     }
 }

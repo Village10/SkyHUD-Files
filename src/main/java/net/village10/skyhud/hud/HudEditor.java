@@ -5,17 +5,18 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.village10.skyhud.config.Config;
-import net.village10.skyhud.util.HudText;
+import net.village10.skyhud.util.hud.HudText;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class HudEditor extends Screen {
     private final List<HudText> elements;
-    private @Nullable HudText dragging = null;
+    private boolean dragging = false;
     private @Nullable HudText selected = null;
     private double dragOffsetX = 0, dragOffsetY = 0;
     private boolean resizing = false;
+    private int originalX, originalY;
 
     public HudEditor(List<HudText> elements) {
         super(Text.of("HUD Editor"));
@@ -36,29 +37,25 @@ public class HudEditor extends Screen {
         if (button != 0) return false;
 
         for (HudText element : elements) {
-            element.computeSize(MinecraftClient.getInstance().textRenderer);
-            if (element.containsHandle(mouseX, mouseY)) {
-                if (selected != null) {
-                    selected.selected = false;
+            if (element.lines != null) {
+                element.computeSize(MinecraftClient.getInstance().textRenderer);
+
+                if (element.containsHandle(mouseX, mouseY)) {
+                    selected = element;
+                    selected.selected = true;
+                    selected.setOriginalDimensions();
+                    originalX = selected.x;
+                    originalY = selected.y;
+                    resizing = true;
+                    return true;
+                } else if (element.contains(mouseX, mouseY)) {
+                    dragging = true;
+                    selected = element;
+                    selected.selected = true;
+                    dragOffsetX = mouseX - element.x;
+                    dragOffsetY = mouseY - element.y;
+                    return true;
                 }
-                dragging = element;
-                selected = element;
-                element.selected = true;
-                element.setOriginalDimensions();
-                dragOffsetX = mouseX - element.x;
-                dragOffsetY = mouseY - element.y;
-                resizing = true;
-                return true;
-            } else if (element.contains(mouseX, mouseY)) {
-                if (selected != null) {
-                    selected.selected = false;
-                }
-                dragging = element;
-                selected = element;
-                element.selected = true;
-                dragOffsetX = mouseX - element.x;
-                dragOffsetY = mouseY - element.y;
-                return true;
             }
         }
         return super.mouseClicked(mouseX, mouseY, button);
@@ -67,7 +64,7 @@ public class HudEditor extends Screen {
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (button == 0) {
-            dragging = null;
+            dragging = false;
             resizing = false;
         };
         return super.mouseReleased(mouseX, mouseY, button);
@@ -75,12 +72,12 @@ public class HudEditor extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-        if (dragging != null && button == 0) {
+        if (selected != null && button == 0) {
             if (resizing) {
-                dragging.computeScale(mouseX - dragOffsetX, mouseY - dragOffsetY);
-            } else {
-                dragging.x = (int) (mouseX - dragOffsetX);
-                dragging.y = (int) (mouseY - dragOffsetY);
+                selected.computeScale(mouseX - originalX, mouseY - originalY);
+            } else if (dragging) {
+                selected.x = (int) (mouseX - dragOffsetX);
+                selected.y = (int) (mouseY - dragOffsetY);
             }
             return true;
         }

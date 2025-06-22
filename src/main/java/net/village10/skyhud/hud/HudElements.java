@@ -2,7 +2,7 @@ package net.village10.skyhud.hud;
 
 import com.google.gson.annotations.Expose;
 import net.minecraft.text.Text;
-import net.village10.skyhud.util.HudText;
+import net.village10.skyhud.util.hud.HudText;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +20,7 @@ public class HudElements {
     );
 
     @Expose
-    public HudText skills = new HudText(
+    public HudText galateaOverlay = new HudText(
             loading,
             10,
             10,
@@ -37,8 +37,8 @@ public class HudElements {
 
     public List<HudText> getHudElements() {
         return new ArrayList<>(List.of(
-                this.skills,
                 this.coordinates,
+                this.galateaOverlay,
                 this.customScoreboard
         ));
     };

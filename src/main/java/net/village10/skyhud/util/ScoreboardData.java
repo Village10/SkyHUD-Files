@@ -2,6 +2,7 @@ package net.village10.skyhud.util;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
+import net.minecraft.scoreboard.ScoreboardObjective;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -19,8 +20,16 @@ public class ScoreboardData {
             scoreboardData = world.getScoreboard().getTeams().stream()
                     .filter(s -> s.getFormattedName().getString().contains("team_"))
                     .map(s -> s.getPrefix().copy().append(s.getSuffix())).toList();
-            System.out.println(scoreboardData);
         }
+    }
+
+    public static boolean inSkyblock() {
+        ClientWorld world = MinecraftClient.getInstance().world;
+
+        if (world != null) {
+            return world.getScoreboard().getObjectives().stream().map(ScoreboardObjective::getName).toList().toString().contains("SBScoreboard");
+        }
+        return false;
     }
 
     public static Text getSpecific(String data) {

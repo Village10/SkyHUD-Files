@@ -3,7 +3,7 @@
 	"id": "skyhud",
 	"version": "${version}",
 	"name": "SkyHUD",
-	"description": "A variety of displays to enhance your skyblock experience.",
+	"description": "A variety of overlays to enhance your Hypixel Skyblock experience.",
 	"authors": [
 		"Village10"
 	],

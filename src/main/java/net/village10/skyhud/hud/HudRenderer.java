@@ -6,18 +6,19 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderTickCounter;
-import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
-import net.minecraft.text.TextColor;
 import net.minecraft.util.Formatting;
 import net.village10.skyhud.config.Config;
-import net.village10.skyhud.config.categories.misc.CustomScoreboard;
-import net.village10.skyhud.util.HudText;
+import net.village10.skyhud.util.ScoreboardData;
+import net.village10.skyhud.util.hud.HudOverlay;
+import net.village10.skyhud.util.hud.HudText;
+import net.village10.skyhud.util.OverlayItem;
 import net.village10.skyhud.util.TabData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class HudRenderer implements HudRenderCallback {
 
@@ -42,34 +43,25 @@ public class HudRenderer implements HudRenderCallback {
                     );
         }
 
-        Config.getConfig().hudElements.skills.setLines(
-                new Text[] {
-                        Text.literal("Area:").styled(s -> s.withColor(Formatting.AQUA)),
-                        TabData.getSpecific("Area"),
-                        TabData.getSpecific("Bank"),
-                        TabData.getSpecific("Soulflow")
-                },
-                () -> Config.getConfig().misc.skills,
-                val -> Config.getConfig().misc.skills = val,
-                false,
-                false
-        );
+        for (HudOverlay overlay : HudOverlay.overlays) {
+            if (overlay.getEnabled() && (Objects.equals(overlay.getArea(), TabData.area) || Objects.equals(overlay.getArea(), "Any")) && !overlay.getOrder().isEmpty()) {
+                List<Text> textList = new ArrayList<>();
+                if (overlay.getTitle()) {
+                    textList.add(Text.literal(overlay.getTitleName()).withColor(Config.getConfig().general.colorPalette.accent.getEffectiveColourRGB()).formatted(Formatting.BOLD));
+                }
+                for (OverlayItem<?> item : overlay.getOrder()) {
+                    textList.add(item.getValue().get());
+                }
 
-        List<Text> textList = new ArrayList<>();
-        if (Config.getConfig().misc.customScoreboard.title) {
-            textList.add(Text.literal("§lSKYBLOCK").withColor(Config.getConfig().general.colorPalette.accent.getEffectiveColourRGB()));
+                overlay.getElement().get().setLines(
+                        textList.toArray(new Text[0]),
+                        overlay::getEnabled,
+                        overlay::setEnabled,
+                        overlay.getTitle(),
+                        overlay.getAnchorRight()
+                );
+            }
         }
-        for (CustomScoreboard.ScoreboardItem item : Config.getConfig().misc.customScoreboard.order) {
-            textList.add(item.value.get());
-        }
-
-        Config.getConfig().hudElements.customScoreboard.setLines(
-                textList.toArray(new Text[0]),
-                () -> Config.getConfig().misc.customScoreboard.enabled,
-                val -> Config.getConfig().misc.customScoreboard.enabled = val,
-                Config.getConfig().misc.customScoreboard.anchorRight,
-                Config.getConfig().misc.customScoreboard.anchorRight
-        );
 
         if (MinecraftClient.getInstance().currentScreen instanceof HudEditor) {
             client.gameRenderer.renderBlur();
@@ -77,7 +69,7 @@ public class HudRenderer implements HudRenderCallback {
 
         HudElements elements = Config.getConfig().hudElements;
 
-        if (!(MinecraftClient.getInstance().currentScreen instanceof GuiElementWrapper) && Config.getConfig().general.hudCustomization.hud) {
+        if (!(MinecraftClient.getInstance().currentScreen instanceof GuiElementWrapper) && Config.getConfig().general.hudCustomization.hud && ScoreboardData.inSkyblock()) {
             for (HudText element : elements.getHudElements()) {
                 if (element.isEnabled()) {
                     element.draw(context, textRenderer);
