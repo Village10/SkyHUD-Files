@@ -18,6 +18,7 @@ import java.util.List;
 public class ConfigOptions extends io.github.notenoughupdates.moulconfig.Config {
 
     private static final MyResourceLocation modrinth = new MyResourceLocation("skyhud", "social/modrinth.png");
+    private static final MyResourceLocation github = new MyResourceLocation("skyhud", "social/github.png");
 
     @Expose
     public HudElements hudElements = new HudElements();
@@ -46,7 +47,10 @@ public class ConfigOptions extends io.github.notenoughupdates.moulconfig.Config 
 
     @Override
     public List<Social> getSocials() {
-        return List.of(Social.forLink("Modrinth", modrinth, "https://modrinth.com/mod/skyhud"));
+        return List.of(
+                Social.forLink("Modrinth", modrinth, "https://modrinth.com/mod/skyhud"),
+                Social.forLink("Github", github, "https://https://github.com/Village10/SkyHUD/")
+                );
     }
 
     @Expose

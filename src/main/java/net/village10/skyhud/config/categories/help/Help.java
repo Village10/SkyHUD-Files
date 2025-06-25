@@ -32,6 +32,10 @@ public class Help {
     @ConfigOption(name = "Important!", desc = "You may need to enable third column (Bookshelf) in the tablist menu in order to fit widgets. You may also need to disable spacing in some widgets.")
     public transient String enableTablist3 = "";
 
+    @ConfigEditorInfoText
+    @ConfigOption(name = "Agatha / Traps", desc = "If the Galatea Overlay is saying not in a contest or no traps, make sure they are in your tablist with the steps above.")
+    public transient String agathaAndTraps = "";
+
     @Accordion
     @ConfigOption(name = "General Widget", desc = "")
     public transient ProfileWidget profileWidget = new ProfileWidget();

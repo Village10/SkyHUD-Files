@@ -2,6 +2,7 @@ plugins {
 	id 'fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 	id 'com.github.johnrengelman.shadow' version '8.1.1'
+
 }
 
 version = project.mod_version
@@ -17,6 +18,7 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	mavenCentral()
 	maven {
 		url "https://maven.notenoughupdates.org/releases/"
 	}
@@ -37,12 +39,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	// Kotlin
-	implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.10"
-
 	// MoulConfig
+	modCompileOnly "org.jetbrains.kotlin:kotlin-stdlib:1.9.0"
 	modImplementation "org.notenoughupdates.moulconfig:modern-1.21.5:3.10.0"
-	shadowModImpl "org.notenoughupdates.moulconfig:modern-1.12.5:3.10.0"
+	shadowModImpl "org.notenoughupdates.moulconfig:modern-1.21.5:3.10.0"
 }
 
 processResources {
@@ -94,8 +94,9 @@ publishing {
 }
 
 
-tasks.shadowJar {
+shadowJar {
 	configurations = [project.configurations.shadowModImpl]
+
 	relocate 'io.github.notenoughupdates.moulconfig', 'net.village10.skyhud.deps.moulconfig'
 }
 

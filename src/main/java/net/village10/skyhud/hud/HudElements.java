@@ -23,7 +23,7 @@ public class HudElements {
     public HudText galateaOverlay = new HudText(
             loading,
             10,
-            10,
+            36,
             1
     );
 

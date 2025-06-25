@@ -3,15 +3,16 @@
 	"id": "skyhud",
 	"version": "${version}",
 	"name": "SkyHUD",
-	"description": "A variety of overlays to enhance your Hypixel Skyblock experience.",
+	"description": "A variety of HUD overlays and features to enhance your Hypixel Skyblock experience.",
 	"authors": [
 		"Village10"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/Village10/SkyHUD"
+		"homepage": "https://github.com/Village10/SkyHUD",
+		"sources": "https://github.com/Village10/SkyHUD",
+		"issues": "https://github.com/Village10/SkyHUD/Issues"
 	},
-	"license": "CC0-1.0",
+	"license": "ARR",
 	"icon": "assets/skyhud/icon.png",
 	"environment": "client",
 	"entrypoints": {
@@ -23,7 +24,6 @@
 		"skyhud.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.16.14",
 		"minecraft": "~1.21.5",
 		"java": ">=21",
 		"fabric-api": "*"
