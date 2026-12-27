@@ -1,7 +1,7 @@
 
 # SkyHUD
 
-A collection of HUD overlays and features for Hypixel Skyblock players.
+A collection of HUD overlays and features for Hypixel Skyblock players. DISCLAIMER: Mod is depreciated. Since making this mod an unrelated mod skyHUD was created. For similar features to this mod use skyhanni or custom scoreboard.
 
 <details>
 <summary>⬇️ Installation</summary>
